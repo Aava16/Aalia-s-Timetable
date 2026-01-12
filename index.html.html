@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Timetable 📅 — 1st Year Even Sem</title>
+  <style>
+    body {
+      margin:0; font-family:Segoe UI, sans-serif;
+      background:#111; color:#eee; display:flex; flex-direction:column; align-items:center;
+    }
+    h1 { color:#00bfa5; margin:20px; }
+    .tabs { display:flex; gap:10px; margin-bottom:20px; }
+    .tab {
+      padding:6px 12px; border-radius:20px; background:#222; color:#aaa; cursor:pointer;
+    }
+    .tab.active { color:#00bfa5; border:1px solid #00bfa5; }
+    .day-panel { display:none; flex-direction:column; gap:10px; width:90%; max-width:600px; }
+    .day-panel.active { display:flex; }
+    .slot {
+      background:#222; border:1px solid #333; border-radius:10px; padding:12px;
+    }
+    .time { font-size:0.9rem; color:#aaa; }
+    .subject { font-weight:600; }
+    .type { color:#00bfa5; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>My Routine 📅</h1>
+  <div class="tabs">
+    <div class="tab active" data-day="mon">Mon</div>
+    <div class="tab" data-day="tue">Tue</div>
+    <div class="tab" data-day="wed">Wed</div>
+    <div class="tab" data-day="thu">Thu</div>
+    <div class="tab" data-day="fri">Fri</div>
+    <div class="tab" data-day="sat">Sat</div>
+  </div>
+
+  <div class="day-panel active" id="mon">
+    <div class="slot"><div class="time">07:10–08:50</div><div class="subject">DIGITAL DESIGN & COMPUTER ARCHITECTURE</div><div class="type">Lecture</div></div>
+    <div class="slot"><div class="time">09:20–11:00</div><div class="subject">DATA STRUCTURES AND ALGORITHMS - I</div><div class="type">Skill</div></div>
+    <div class="slot"><div class="time">11:10–12:50</div><div class="subject">FRONT END DEVELOPMENT FRAMEWORKS AND UI ENGINEERING</div><div class="type">Skill</div></div>
+  </div>
+
+  <div class="day-panel" id="tue">
+    <div class="slot"><div class="time">07:10–08:50</div><div class="subject">MATHEMATICS FOR AI </div><div class="type">Lecture</div></div>
+    <div class="slot"><div class="time">09:20–11:00</div><div class="subject">DATA STRUCTURES AND ALGORITHMS - I</div><div class="type">Skill</div></div>
+    <div class="slot"><div class="time">11:10–12:50</div><div class="subject">FRONT END DEVELOPMENT FRAMEWORKS AND UI ENGINEERING</div><div class="type">Skill</div></div>
+  </div>
+
+  <div class="day-panel" id="wed">
+    <div class="slot"><div class="time">07:10–08:50</div><div class="subject">DATA STRUCTURES AND ALGORITHMS - I</div><div class="type">Lecture</div></div>
+    <div class="slot"><div class="time">09:20–11:00</div><div class="subject">DIGITAL DESIGN & COMPUTER ARCHITECTURE</div><div class="type">Skill</div></div>
+    <div class="slot"><div class="time">11:10–12:50</div><div class="subject">Communication Skills For Engineers</div><div class="type">Practical</div></div>
+  </div>
+
+  <div class="day-panel" id="thu">
+    <div class="slot"><div class="time">07:10–08:50</div><div class="subject">DATA STRUCTURES AND ALGORITHMS - I</div><div class="type">Practical</div></div>
+    <div class="slot"><div class="time">09:20–11:00</div><div class="subject">DIGITAL DESIGN & COMPUTER ARCHITECTURE</div><div class="type">Skill</div></div>
+    <div class="slot"><div class="time">11:10–12:50</div><div class="subject">Communication Skills For Engineers</div><div class="type">Practical</div></div>
+  </div>
+
+  <div class="day-panel" id="fri">
+    <div class="slot"><div class="time">07:10–08:50</div><div class="subject">MATHEMATICS FOR AI </div><div class="type">Practical</div></div>
+    <div class="slot"><div class="time">09:20–11:00</div><div class="subject">FRONT END DEVELOPMENT FRAMEWORKS AND UI ENGINEERING</div><div class="type">Practical</div></div>
+    <div class="slot"><div class="time">11:10–12:50</div><div class="subject">DATA STRUCTURES AND ALGORITHMS - I</div><div class="type">Skill</div></div>
+  </div>
+
+  <div class="day-panel" id="sat">
+    <div class="slot"><div class="time">07:10–08:50</div><div class="subject">Mathematics For AI</div><div class="type">Practical</div></div>
+    <div class="slot"><div class="time">09:20–11:00</div><div class="subject">FRONT END DEVELOPMENT FRAMEWORKS AND UI ENGINEERING</div><div class="type">Practical</div></div>
+    <div class="slot"><div class="time">11:10–12:50</div><div class="subject">DATA STRUCTURES AND ALGORITHMS - I</div><div class="type">Skill</div></div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const panels = document.querySelectorAll(".day-panel");
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.day).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
